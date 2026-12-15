@@ -293,7 +293,7 @@ function renderLogin() {
   intro.textContent = "Wähle deinen Namen. So weiss die Challenge, wer spielt und wer diese Woche leitet.";
   grid.innerHTML = connected ? PEOPLE.map(person => `
     <button class="login-person ${person === state.current.host ? "host" : ""}" type="button" data-login="${esc(person)}">
-      <span class="avatar">${initials(person)}</span><span>${esc(person)}</span>
+      <span class="avatar">${esc(initials(person))}</span><span>${esc(person)}</span>
     </button>`).join("") + `<button class="login-reset" type="button" data-team-reset>Anderen Teamcode verwenden</button>` : `<p class="login-wait">Verbinde mit dem Team …</p>`;
 }
 
@@ -329,7 +329,7 @@ function renderHeader() {
   document.querySelectorAll(".nav-link").forEach(link => link.classList.toggle("active", link.dataset.nav === activeView));
   document.querySelector("#user-area").innerHTML = currentUser ? `
     <button class="user-pill" type="button" data-logout title="Abmelden">
-      <span class="avatar">${initials(currentUser)}</span><span>${esc(currentUser)}</span><i class="online-dot"></i>
+      <span class="avatar">${esc(initials(currentUser))}</span><span>${esc(currentUser)}</span><i class="online-dot"></i>
     </button>` : "";
 }
 
@@ -374,7 +374,7 @@ function renderHome() {
         </div>
       </div>
       <aside class="host-card">
-        <div class="host-avatar">${initials(state.current.host)}</div>
+        <div class="host-avatar">${esc(initials(state.current.host))}</div>
         <span>Spielleitung</span><strong>${esc(state.current.host)}</strong>
         <p>Nur die Spielleitung kann starten, bewerten und die Resultate abschliessen.</p>
       </aside>
@@ -387,7 +387,7 @@ function renderHome() {
 function renderPeopleGrid(online = activePeople()) {
   return `<div class="people-grid">${PEOPLE.map(person => `
     <div class="person-tile ${online.includes(person) ? "online" : "offline"}">
-      <span class="avatar">${initials(person)}</span><span>${esc(person)}${person === state.current.host ? " · Leitung" : ""}</span><i class="presence"></i>
+      <span class="avatar">${esc(initials(person))}</span><span>${esc(person)}${person === state.current.host ? " · Leitung" : ""}</span><i class="presence"></i>
     </div>`).join("")}</div>`;
 }
 
@@ -513,7 +513,7 @@ function shareHint() {
 }
 
 function gameTop(label, title) {
-  return `${shareHint()}<div class="game-top"><div><p class="eyebrow">${label}</p><h2>${title}</h2><span class="role-badge">${isHost() ? "Du bist die Spielleitung" : `Spielleitung: ${esc(state.current.host)}`}</span></div><button class="button ghost" type="button" data-action="back-home">Zur Startseite</button></div>`;
+  return `${shareHint()}<div class="game-top"><div><p class="eyebrow">${esc(label)}</p><h2>${esc(title)}</h2><span class="role-badge">${isHost() ? "Du bist die Spielleitung" : `Spielleitung: ${esc(state.current.host)}`}</span></div><button class="button ghost" type="button" data-action="back-home">Zur Startseite</button></div>`;
 }
 
 function renderLobby() {
@@ -564,10 +564,10 @@ function renderAbcdPlay() {
   localAbcdTimes = { ...(draft.termTimes || {}), ...localAbcdTimes };
   app.innerHTML = `<section class="panel game-shell">
     ${gameTop("ABCD-JAGD · LIVE", "Finde drei Gegenstände")}
-    <div class="letter-row">${state.current.letters.map(letter => `<div class="big-letter">${letter}</div>`).join("")}</div>
+    <div class="letter-row">${state.current.letters.map(letter => `<div class="big-letter">${esc(letter)}</div>`).join("")}</div>
     <div class="game-clock"><strong class="clock-value" data-clock>00:00.0</strong><span class="clock-label">seit dem Start</span></div>
     <p class="rule-note">Schreibe die drei Gegenstände auf. Erst mit Enter, Tab oder dem Fertig-Button stoppst du die Runde für alle.</p>
-    <div class="word-grid">${state.current.letters.map(letter => `<label class="word-card"><span class="capture-letter">${letter}</span><input autocomplete="off" data-abcd-term="${letter}" value="${esc(localAbcdTerms[letter] || "")}" placeholder="Gegenstand mit ${letter}"><small>Ein konkreter Gegenstand, keine Tastaturtaste.</small></label>`).join("")}</div>
+    <div class="word-grid">${state.current.letters.map(letter => `<label class="word-card"><span class="capture-letter">${esc(letter)}</span><input autocomplete="off" data-abcd-term="${esc(letter)}" value="${esc(localAbcdTerms[letter] || "")}" placeholder="Gegenstand mit ${esc(letter)}"><small>Ein konkreter Gegenstand, keine Tastaturtaste.</small></label>`).join("")}</div>
     <div class="button-row finish-row"><button class="button primary large" type="button" data-action="confirm-round" ${roundInputsComplete() ? "" : "disabled"}>Fertig – Runde stoppen</button></div>
   </section>`;
 }
@@ -622,7 +622,7 @@ function renderAbcdReview() {
     ${gameTop("ABCD-JAGD · AUSWERTUNG", "Kompakte Begriffsmatrix")}
     <p class="rule-note">Leere oder falsche Begriffe erhalten ×. Ein eigener korrekter Begriff erhält ✓, ein geteilter korrekter Begriff ½.</p>
     ${renderMatrixLegend()}
-    <div class="review-table-wrap"><table><thead><tr><th>Person</th>${state.current.letters.map(letter => `<th>${letter}</th>`).join("")}</tr></thead><tbody>${roundPlayers().map(person => `<tr><td><strong>${esc(person)}</strong></td>${state.current.letters.map(letter => renderMatrixCell("abcd",person,letter)).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="review-table-wrap"><table><thead><tr><th>Person</th>${state.current.letters.map(letter => `<th>${esc(letter)}</th>`).join("")}</tr></thead><tbody>${roundPlayers().map(person => `<tr><td><strong>${esc(person)}</strong></td>${state.current.letters.map(letter => renderMatrixCell("abcd",person,letter)).join("")}</tr>`).join("")}</tbody></table></div>
     <div class="review-footer"><span></span><button class="button primary large" type="button" data-action="calculate-results">Punkte berechnen</button></div>
   </section>`;
 }
@@ -663,7 +663,7 @@ function renderSlfLobby() {
     ${isHost() ? `
       <div class="category-builder"><div><span class="field-label">Kategorien</span><div class="category-list">${state.current.categories.map((category,index) => `<span class="category-chip ${index < 3 ? "locked" : ""}">${esc(category)}${index >= 3 ? `<button type="button" data-action="remove-category" data-index="${index}" aria-label="${esc(category)} entfernen">×</button>` : ""}</span>`).join("")}</div></div>
       <div><label for="new-category">Weitere Kategorie</label><div class="input-action"><input id="new-category" maxlength="30" placeholder="z. B. Beruf"><button class="button secondary" type="button" data-action="add-category">Hinzufügen</button></div></div></div>
-      <div class="letter-draw"><div class="letter-orb">${state.current.letter || "?"}</div><div><h3>Buchstabenrad</h3><p>Der Buchstabe wird für alle erst beim GO sichtbar.</p><div class="button-row"><button class="button secondary" type="button" data-action="draw-letter">Buchstaben drehen</button><button class="button primary large" type="button" data-action="start-slf" ${state.current.letter ? "" : "disabled"}>GO für alle</button></div></div></div>` : `
+      <div class="letter-draw"><div class="letter-orb">${esc(state.current.letter || "?")}</div><div><h3>Buchstabenrad</h3><p>Der Buchstabe wird für alle erst beim GO sichtbar.</p><div class="button-row"><button class="button secondary" type="button" data-action="draw-letter">Buchstaben drehen</button><button class="button primary large" type="button" data-action="start-slf" ${state.current.letter ? "" : "disabled"}>GO für alle</button></div></div></div>` : `
       <div class="waiting-stage"><div><div class="waiting-pulse"></div><h3>${esc(state.current.host)} bereitet die Runde vor</h3><p>Kategorien und Buchstabe erscheinen für alle gleichzeitig, sobald es losgeht.</p></div></div>`}
   </section>`;
 }
@@ -726,7 +726,7 @@ function renderHeroPlay() {
   app.innerHTML = `<section class="panel game-shell">
     ${gameTop("STILLER HELD · ABSTIMMUNG", "Deine Stimme zählt")}
     <p class="rule-note">Wähle genau eine Person – auch dich selbst, wenn du findest, dass du der stille Held warst. Du kannst deine Stimme bis zum Abschluss ändern.</p>
-    <div class="vote-grid">${PEOPLE.map(person => `<button class="vote-card ${selected === person ? "selected" : ""}" type="button" data-action="vote-hero" data-person="${esc(person)}"><span class="avatar">${initials(person)}</span><span>${esc(person)}${person === currentUser ? " · ich" : ""}</span>${selected === person ? `<span class="check">✓</span>` : ""}</button>`).join("")}</div>
+    <div class="vote-grid">${PEOPLE.map(person => `<button class="vote-card ${selected === person ? "selected" : ""}" type="button" data-action="vote-hero" data-person="${esc(person)}"><span class="avatar">${esc(initials(person))}</span><span>${esc(person)}${person === currentUser ? " · ich" : ""}</span>${selected === person ? `<span class="check">✓</span>` : ""}</button>`).join("")}</div>
     <div class="section-heading"><div><p class="eyebrow">STATUS</p><h3>${voteCount} von ${Math.max(activePeople().length, voteCount)} Stimmen abgegeben</h3></div>${isHost() ? `<button class="button primary" type="button" data-action="close-hero" ${voteCount ? "" : "disabled"}>Abstimmung schliessen</button>` : `<p>Die Resultate bleiben bis zum Abschluss geheim.</p>`}</div>
   </section>`;
 }
@@ -757,7 +757,7 @@ function renderHeroTie() {
     app.innerHTML = `<section class="panel game-shell">${gameTop("STILLER HELD · STECHEN", "Gleichstand")}<div class="waiting-stage"><div><div class="waiting-pulse"></div><h3>${esc(state.current.host)} entscheidet</h3><p>Mehrere Personen haben gleich viele Stimmen erhalten.</p></div></div></section>`;
     return;
   }
-  app.innerHTML = `<section class="panel game-shell">${gameTop("STILLER HELD · STECHEN", "Die Spielleitung entscheidet")}<p class="rule-note">Diese Personen haben gleich viele Stimmen. Wähle den stillen Helden dieser Woche.</p><div class="vote-grid">${state.current.tieCandidates.map(person => `<button class="vote-card" type="button" data-action="tie-winner" data-person="${esc(person)}"><span class="avatar">${initials(person)}</span><span>${esc(person)}</span><strong>${totals[person]} Stimmen</strong></button>`).join("")}</div></section>`;
+  app.innerHTML = `<section class="panel game-shell">${gameTop("STILLER HELD · STECHEN", "Die Spielleitung entscheidet")}<p class="rule-note">Diese Personen haben gleich viele Stimmen. Wähle den stillen Helden dieser Woche.</p><div class="vote-grid">${state.current.tieCandidates.map(person => `<button class="vote-card" type="button" data-action="tie-winner" data-person="${esc(person)}"><span class="avatar">${esc(initials(person))}</span><span>${esc(person)}</span><strong>${totals[person]} Stimmen</strong></button>`).join("")}</div></section>`;
 }
 
 function finishHero(winner) {
@@ -783,8 +783,8 @@ function renderSlfPlay() {
   localTermTimes = { ...(state.current.drafts[currentUser]?.termTimes || {}), ...localTermTimes };
   app.innerHTML = `<section class="panel game-shell">
     ${gameTop("STADT–LAND–FLUSS · LIVE", `Buchstabe ${state.current.letter}`)}
-    <div class="letter-draw"><div class="letter-orb">${state.current.letter}</div><div class="game-clock"><strong class="clock-value" data-clock>00:00.0</strong><span class="clock-label">seit dem Start</span></div></div>
-    <p class="rule-note">Auch die Spielleitung spielt mit. Erst mit Enter, Tab oder dem Fertig-Button bestätigst du den letzten Begriff und stoppst die Runde.</p><div class="terms-form">${state.current.categories.map(category => `<label>${esc(category)}<input autocomplete="off" data-term-cat="${esc(category)}" value="${esc(localTerms[category] || "")}" placeholder="Begriff mit ${state.current.letter}"></label>`).join("")}</div>
+    <div class="letter-draw"><div class="letter-orb">${esc(state.current.letter)}</div><div class="game-clock"><strong class="clock-value" data-clock>00:00.0</strong><span class="clock-label">seit dem Start</span></div></div>
+    <p class="rule-note">Auch die Spielleitung spielt mit. Erst mit Enter, Tab oder dem Fertig-Button bestätigst du den letzten Begriff und stoppst die Runde.</p><div class="terms-form">${state.current.categories.map(category => `<label>${esc(category)}<input autocomplete="off" data-term-cat="${esc(category)}" value="${esc(localTerms[category] || "")}" placeholder="Begriff mit ${esc(state.current.letter)}"></label>`).join("")}</div>
     <div class="button-row finish-row"><button class="button primary large" type="button" data-action="confirm-round" ${roundInputsComplete() ? "" : "disabled"}>Fertig – Runde stoppen</button></div>
   </section>`;
 }
@@ -919,7 +919,7 @@ function renderResults() {
   const top = results.filter(entry => entry.points > 0).slice(0,3);
   app.innerHTML = `<section class="panel results-hero">
     ${gameTop("RESULTAT VON HEUTE", state.current.game)}
-    <div class="podium">${top.map((entry,index) => `<div class="podium-item ${["first","second","third"][index]}"><span class="podium-rank">PLATZ ${index+1}</span><span class="podium-name">${esc(entry.person)}</span><span class="podium-points">${entry.points} Punkte</span></div>`).join("")}</div>
+    <div class="podium">${top.map((entry,index) => `<div class="podium-item ${["first","second","third"][index]}"><span class="podium-rank">PLATZ ${index+1}</span><span class="podium-name">${esc(entry.person)}</span><span class="podium-points">${esc(entry.points)} Punkte</span></div>`).join("")}</div>
     ${renderScoreList(results)}
     ${isHost() ? `<div class="review-footer"><span></span><button class="button primary large" type="button" data-action="open-draw">Auslosung für nächste Woche</button></div>` : `<p class="rule-note">Die Spielleitung startet gleich die Auslosung für nächste Woche.</p>`}
   </section>
@@ -927,7 +927,7 @@ function renderResults() {
 }
 
 function renderScoreList(scores) {
-  return `<div class="score-list">${scores.map((entry,index) => `<div class="score-row"><span class="rank">${String(index+1).padStart(2,"0")}</span><strong>${esc(entry.person)}<small>${esc(entry.detail || `${entry.games || 0} Spiele`)}</small></strong><span class="points">${entry.points} Pkt.</span></div>`).join("")}</div>`;
+  return `<div class="score-list">${scores.map((entry,index) => `<div class="score-row"><span class="rank">${String(index+1).padStart(2,"0")}</span><strong>${esc(entry.person)}<small>${esc(entry.detail || `${entry.games || 0} Spiele`)}</small></strong><span class="points">${esc(entry.points)} Pkt.</span></div>`).join("")}</div>`;
 }
 
 function evergreenScores(includeCurrent = false, filter = () => true) {
@@ -956,7 +956,7 @@ function renderDraw() {
       <article class="panel draw-card"><h3>Welches Spiel?</h3>${wheelHtml("game", draw.gameOptions || gameChoices)}<p class="draw-result" data-wheel-result="game">${esc(draw.game || "Noch nicht ausgelost")}</p><p class="draw-options">Zur Auswahl: ${gameChoices.map(esc).join(" · ")}</p>${isHost() ? `<button class="button secondary" type="button" data-action="draw-game">Spiel auslosen</button>` : ""}</article>
       <article class="panel draw-card"><h3>Wer leitet?</h3>${wheelHtml("host", draw.hostOptions || hostPool)}<p class="draw-result" data-wheel-result="host">${esc(draw.host || "Noch nicht ausgelost")}</p>${isHost() ? `<button class="button secondary" type="button" data-action="draw-host">Spielleitung auslosen</button>` : ""}</article>
     </div>
-    ${isHost() ? `<section class="panel host-pool"><p class="eyebrow">ANWESENHEIT NÄCHSTE WOCHE</p><h3>Wer darf ausgelost werden?</h3><p>Ferien oder Abwesenheiten einfach abwählen.</p><div class="host-pool-grid">${PEOPLE.filter(person => person !== state.current.host).map(person => `<label><input type="checkbox" data-next-host="${esc(person)}" ${hostPool.includes(person) ? "checked" : ""}><span class="avatar">${initials(person)}</span>${esc(person)}</label>`).join("")}</div></section><div class="button-row"><button class="button primary large" type="button" data-action="save-next-week" ${draw.game && draw.host && draw.game !== state.current.game ? "" : "disabled"}>Nächste Woche festlegen</button></div>` : `<p class="rule-note">${esc(state.current.host)} dreht die beiden Räder.</p>`}
+    ${isHost() ? `<section class="panel host-pool"><p class="eyebrow">ANWESENHEIT NÄCHSTE WOCHE</p><h3>Wer darf ausgelost werden?</h3><p>Ferien oder Abwesenheiten einfach abwählen.</p><div class="host-pool-grid">${PEOPLE.filter(person => person !== state.current.host).map(person => `<label><input type="checkbox" data-next-host="${esc(person)}" ${hostPool.includes(person) ? "checked" : ""}><span class="avatar">${esc(initials(person))}</span>${esc(person)}</label>`).join("")}</div></section><div class="button-row"><button class="button primary large" type="button" data-action="save-next-week" ${draw.game && draw.host && draw.game !== state.current.game ? "" : "disabled"}>Nächste Woche festlegen</button></div>` : `<p class="rule-note">${esc(state.current.host)} dreht die beiden Räder.</p>`}
   </section>`;
 }
 
@@ -1010,13 +1010,13 @@ function renderLeaderboardPage() {
   const scores = evergreenScores(Boolean(state.current.results), filter);
   const weeks = state.history.filter(week => filter(week.date)).length + (state.current.results && filter(state.current.date) ? 1 : 0);
   const title = boardYear === "all" && boardQuarter === "all" ? "Die ewige Rangliste" : `Rangliste ${boardQuarter !== "all" ? `${boardQuarter} ` : ""}${boardYear !== "all" ? boardYear : "(alle Jahre)"}`;
-  const chip = (kind, value, label, active) => `<button type="button" class="tool ${active ? "active" : ""}" data-board-${kind}="${value}">${label}</button>`;
+  const chip = (kind, value, label, active) => `<button type="button" class="tool ${active ? "active" : ""}" data-board-${kind}="${esc(value)}">${esc(label)}</button>`;
   app.innerHTML = `<section>
     <div class="board-filter">
       <div class="tool-group"><span>Jahr</span>${chip("year", "all", "Alle", boardYear === "all")}${years.map(year => chip("year", year, year, boardYear === year)).join("")}</div>
       <div class="tool-group"><span>Quartal</span>${chip("quarter", "all", "Alle", boardQuarter === "all")}${["Q1", "Q2", "Q3", "Q4"].map(q => chip("quarter", q, q, boardQuarter === q)).join("")}</div>
     </div>
-    <p class="eyebrow">${boardYear === "all" && boardQuarter === "all" ? "EVERGREEN" : "GEFILTERT"}</p><h1>${title}</h1><p class="lead">${weeks} ${weeks === 1 ? "Spiel" : "Spiele"} im gewählten Zeitraum.</p>
+    <p class="eyebrow">${boardYear === "all" && boardQuarter === "all" ? "EVERGREEN" : "GEFILTERT"}</p><h1>${esc(title)}</h1><p class="lead">${weeks} ${weeks === 1 ? "Spiel" : "Spiele"} im gewählten Zeitraum.</p>
     <div style="margin-top:32px">${weeks ? renderScoreList(scores) : `<div class="empty-state">Keine Spiele in diesem Zeitraum.</div>`}</div>
   </section>`;
 }
@@ -1093,7 +1093,7 @@ function renderHistoryMatrix(week) {
     ${people.map(person => `<tr><td><strong>${esc(person)}</strong></td>${keys.map(key => {
       const [cls, label] = mark[week.reviews[person]?.[key] || "invalid"];
       return `<td class="term-cell"><span class="term-value">${esc(week.terms[person]?.[key] || "–")}</span><span class="mini-score ${cls}">${label}</span></td>`;
-    }).join("")}<td><strong>${(week.scores.find(score => score.person === person) || {}).points ?? 0}</strong></td></tr>`).join("")}
+    }).join("")}<td><strong>${esc((week.scores.find(score => score.person === person) || {}).points ?? 0)}</strong></td></tr>`).join("")}
     </tbody></table></div></details>`;
 }
 
@@ -1103,7 +1103,7 @@ function renderHistoryPage() {
     <div class="history-tags"><span class="tag">Danach: ${esc(week.nextGame)}</span><span class="tag">Nächste Leitung: ${esc(week.nextHost)}</span></div>
     ${week.sentence ? `<p class="history-extra">„${esc(week.sentence)}“ · Variante Spielleitung: <strong>${esc(week.hostVariant)}</strong></p>` : ""}
     ${renderHistoryMatrix(week)}
-    <div class="history-scores">${(week.scores || []).length ? [...week.scores].sort((a, b) => b.points - a.points || a.person.localeCompare(b.person)).map(score => `<div class="history-score ${score.points > 0 ? "plus" : score.points < 0 ? "minus" : ""}"><strong>${esc(score.person)}</strong><span>${score.points} Pkt.</span>${score.detail && score.detail !== "nachgetragen" ? `<small>${esc(score.detail)}</small>` : ""}</div>`).join("") : `<span class="tag">keine Punkte erfasst</span>`}</div></article>`).join("") : `<div class="empty-state"><strong>Noch keine abgeschlossene Woche.</strong><br>Nach der ersten Auslosung erscheint hier die Geschichte.</div>`}</div></section>`;
+    <div class="history-scores">${(week.scores || []).length ? [...week.scores].sort((a, b) => b.points - a.points || a.person.localeCompare(b.person)).map(score => `<div class="history-score ${score.points > 0 ? "plus" : score.points < 0 ? "minus" : ""}"><strong>${esc(score.person)}</strong><span>${esc(score.points)} Pkt.</span>${score.detail && score.detail !== "nachgetragen" ? `<small>${esc(score.detail)}</small>` : ""}</div>`).join("") : `<span class="tag">keine Punkte erfasst</span>`}</div></article>`).join("") : `<div class="empty-state"><strong>Noch keine abgeschlossene Woche.</strong><br>Nach der ersten Auslosung erscheint hier die Geschichte.</div>`}</div></section>`;
 }
 
 function startVisibleTimer() {
@@ -1195,7 +1195,7 @@ function renderAssignment() {
     <p class="rule-note">${intro}<br>${rules}</p>
     ${isHost() ? `
       ${cooking ? `<div class="section-heading"><div><p class="eyebrow">TEILNEHMENDE</p><h3>Wer hat mitgekocht?</h3></div><p>Nur bei „Durchgeführt“ relevant: Teilnehmende erhalten 3 Punkte.</p></div>
-        <div class="host-pool-grid">${others().map(person => `<label><input type="checkbox" data-participant="${esc(person)}" ${participants.includes(person) ? "checked" : ""}><span class="avatar">${initials(person)}</span>${esc(person)}</label>`).join("")}</div>` : ""}
+        <div class="host-pool-grid">${others().map(person => `<label><input type="checkbox" data-participant="${esc(person)}" ${participants.includes(person) ? "checked" : ""}><span class="avatar">${esc(initials(person))}</span>${esc(person)}</label>`).join("")}</div>` : ""}
       <div class="button-row outcome-row">
         <button class="button primary large" type="button" data-action="outcome-done">${cooking ? "✓ Durchgeführt" : "✓ Podcast geliefert"}</button>
         <button class="button secondary large" type="button" data-action="outcome-failed">${cooking ? "✗ Nicht durchgeführt" : "✗ Nicht geliefert"}</button>
@@ -1264,7 +1264,7 @@ function renderInvention() {
       <form class="entry-form" data-form="invention"><input data-keep-focus name="entry" maxlength="60" placeholder="Deine Erfindung, z. B. Selfie-Stick" value="${esc(mine)}"><button class="button primary" type="submit">${mine ? "Ändern" : "Erfassen"}</button></form>
       ${mine ? `<p class="entry-ok">✓ Erfasst: <strong>${esc(mine)}</strong></p>` : ""}
       ${statusLine(Object.keys(entries).length, PEOPLE.length, "Stichworten erfasst")}
-      <div class="entry-list">${PEOPLE.map(person => `<div class="entry-row ${entries[person] ? "done" : ""}"><span class="avatar">${initials(person)}</span><strong>${esc(person)}</strong><span>${entries[person] ? (person === currentUser ? esc(entries[person]) : "✓ erfasst (geheim)") : "–"}</span></div>`).join("")}</div>
+      <div class="entry-list">${PEOPLE.map(person => `<div class="entry-row ${entries[person] ? "done" : ""}"><span class="avatar">${esc(initials(person))}</span><strong>${esc(person)}</strong><span>${entries[person] ? (person === currentUser ? esc(entries[person]) : "✓ erfasst (geheim)") : "–"}</span></div>`).join("")}</div>
       <p class="canvas-note">Die Erfindungen der anderen bleiben bis zur Abstimmung geheim – auch für die Spielleitung.</p>
       ${renderInventionArchive()}
       ${isHost() ? `<div class="review-footer"><span>Nach allen Plädoyers:</span><button class="button primary large" type="button" data-action="invention-vote" ${Object.keys(entries).length >= 2 ? "" : "disabled"}>Abstimmung starten</button></div>` : ""}
@@ -1278,7 +1278,7 @@ function renderInvention() {
   app.innerHTML = `<section class="panel game-shell">
     ${gameTop("DÜMMSTE ERFINDUNG · ABSTIMMUNG", "Welches Plädoyer hat überzeugt?")}
     <p class="rule-note">Gib geheim eine Stimme ab. Die eigene Erfindung kann nicht gewählt werden. Wer am meisten Stimmen erhält, bekommt 6 Punkte.</p>
-    <div class="vote-grid">${authors.map(person => `<button class="vote-card ${myVote === person ? "selected" : ""}" type="button" data-action="vote-invention" data-person="${esc(person)}" ${!canVote || person === currentUser ? "disabled" : ""}><span class="avatar">${initials(person)}</span><span><strong>${esc(entries[person])}</strong><br><small>${esc(person)}${person === currentUser ? " · ich" : ""}</small></span>${myVote === person ? `<span class="check">✓</span>` : ""}</button>`).join("")}</div>
+    <div class="vote-grid">${authors.map(person => `<button class="vote-card ${myVote === person ? "selected" : ""}" type="button" data-action="vote-invention" data-person="${esc(person)}" ${!canVote || person === currentUser ? "disabled" : ""}><span class="avatar">${esc(initials(person))}</span><span><strong>${esc(entries[person])}</strong><br><small>${esc(person)}${person === currentUser ? " · ich" : ""}</small></span>${myVote === person ? `<span class="check">✓</span>` : ""}</button>`).join("")}</div>
     ${canVote ? "" : `<p class="canvas-note">Abstimmen dürfen nur Personen, die ein Plädoyer gehalten haben.</p>`}
     <div class="section-heading"><div><p class="eyebrow">STATUS</p><h3>${voteCount} von ${authors.length} Stimmen abgegeben</h3><p class="canvas-note">Stimmberechtigt: ${authors.map(esc).join(", ")}</p></div>${isHost() ? `<button class="button primary" type="button" data-action="invention-close" ${voteCount ? "" : "disabled"}>Abstimmung schliessen</button>` : "<p>Resultat bleibt bis zum Abschluss geheim.</p>"}</div>
   </section>`;
@@ -1349,7 +1349,7 @@ function renderDingsbums() {
       ${gameTop("DINGSBUMS · VARIANTEN", "Was ist Dingsbums?")}
       <p class="dings-sentence">${dingsbumsSentence()}</p>
       ${isHost() ? `
-        <div class="entry-list">${others().map(person => `<div class="entry-row ${entries[person] ? "done" : ""}"><span class="avatar">${initials(person)}</span><strong>${esc(person)}</strong><span>${entries[person] ? esc(entries[person]) : "–"}</span></div>`).join("")}</div>
+        <div class="entry-list">${others().map(person => `<div class="entry-row ${entries[person] ? "done" : ""}"><span class="avatar">${esc(initials(person))}</span><strong>${esc(person)}</strong><span>${entries[person] ? esc(entries[person]) : "–"}</span></div>`).join("")}</div>
         <div class="review-footer"><span>${count} von ${others().length} Varianten da</span><button class="button primary large" type="button" data-action="dings-vote" ${count ? "" : "disabled"}>Umfrage starten</button></div>`
       : `<p class="rule-note">Erfinde eine glaubwürdige Variante. Nur die Spielleitung sieht sie.</p>
         <form class="entry-form" data-form="dingsbums-entry"><input data-keep-focus name="entry" maxlength="60" placeholder="Deine Variante" value="${esc(mine)}"><button class="button primary" type="submit">${mine ? "Ändern" : "Abschicken"}</button></form>
@@ -1457,8 +1457,11 @@ function tickPictureTimer() {
 }
 pictureTimerHandle = setInterval(tickPictureTimer, 500);
 
+// Nur echte Bilddaten zulassen: der Wert landet in einem src-Attribut und kommt von anderen Geräten
+const IMAGE_RE = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
 function pictureOf(person) {
-  return state.current.drawings?.[person]?.image || "";
+  const image = state.current.drawings?.[person]?.image;
+  return typeof image === "string" && IMAGE_RE.test(image) ? image : "";
 }
 
 function renderPicture() {
@@ -1871,8 +1874,8 @@ function renderEventCell(month, type) {
   if (event && editingEventId === event.id && event.owner === currentUser && event.status !== "done") {
     const from = `${startYear}-11-01`, to = `${startYear + 1}-10-31`;
     const min = from < today() ? today() : from;
-    return `<form class="ev-cell ev-form" data-form="event-edit" data-id="${event.id}">
-      <label>Neues Datum<input type="date" name="date" min="${min}" max="${to}" value="${event.date}" required data-keep-focus></label>
+    return `<form class="ev-cell ev-form" data-form="event-edit" data-id="${esc(event.id)}">
+      <label>Neues Datum<input type="date" name="date" min="${min}" max="${to}" value="${esc(event.date)}" required data-keep-focus></label>
       <label>Was / Wo (optional)<input name="title" maxlength="60" value="${esc(event.title || "")}" data-keep-focus></label>
       <div class="ev-actions"><button class="button primary small" type="submit">Speichern</button><button class="button ghost small" type="button" data-action="event-cancel-form">Abbrechen</button></div>
     </form>`;
@@ -1880,14 +1883,14 @@ function renderEventCell(month, type) {
   if (event) {
     const mine = event.owner === currentUser;
     const due = event.date <= today();
-    return `<div class="ev-cell booked ${event.status}">
+    return `<div class="ev-cell booked ${event.status === "done" ? "done" : "planned"}">
       <div class="ev-head"><strong>${esc(event.owner)}</strong>${event.status === "done" ? `<span class="ev-badge done">✓</span>` : ""}</div>
       <div class="ev-date">${formatShortDate(event.date)}${event.title ? ` · ${esc(event.title)}` : ""}</div>
       ${event.status === "done" ? `<div class="ev-meta">abgehakt von ${esc(event.doneBy)}</div>` : `
         <div class="ev-actions">
-          ${!mine && due ? `<button class="button secondary small" type="button" data-action="event-done" data-id="${event.id}">✓ Durchgeführt</button>` : ""}
+          ${!mine && due ? `<button class="button secondary small" type="button" data-action="event-done" data-id="${esc(event.id)}">✓ Durchgeführt</button>` : ""}
           ${!mine && !due ? `<span class="ev-meta">abhaken ab ${formatShortDate(event.date)}</span>` : ""}
-          ${mine ? `<span class="ev-meta">Abhaken durch andere</span><button class="button secondary small" type="button" data-action="event-edit" data-id="${event.id}">Ändern</button><button class="button ghost small" type="button" data-action="event-delete" data-id="${event.id}">Löschen</button>` : ""}
+          ${mine ? `<span class="ev-meta">Abhaken durch andere</span><button class="button secondary small" type="button" data-action="event-edit" data-id="${esc(event.id)}">Ändern</button><button class="button ghost small" type="button" data-action="event-delete" data-id="${esc(event.id)}">Löschen</button>` : ""}
         </div>`}
     </div>`;
   }
